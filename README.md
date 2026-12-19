@@ -52,8 +52,8 @@ Built with Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS and Supab
 
 ### 1. Install
 ```bash
-git clone https://github.com/<your-username>/jotti-notebook.git
-cd jotti-notebook
+git clone https://github.com/<my-username>/Jotti-Notebook-App.git
+cd Jotti-Notebook-App
 npm install
 ```
 
@@ -68,7 +68,11 @@ Run each migration once. To change the database later, add a new migration file 
 ### 3. Configure the environment
 Copy the example file and fill in your values:
 ```bash
+# macOS, Linux or Git Bash
 cp .env.example .env.local
+
+# Windows PowerShell
+Copy-Item .env.example .env.local
 ```
 
 | Variable | Required | Purpose |
