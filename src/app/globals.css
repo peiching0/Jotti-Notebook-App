@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  @apply bg-cream text-ink antialiased;
+}
+
+@layer components {
+  .card {
+    @apply rounded-card bg-white shadow-card p-6;
+  }
+
+  .btn-primary {
+    @apply rounded-pill bg-sky-deep px-5 py-2.5 font-semibold text-white
+           shadow-soft transition-colors duration-200 ease-smooth
+           hover:bg-sky-accent disabled:opacity-50;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-sky-accent bg-white px-4 py-2.5
+           text-ink placeholder:text-ink-muted/60 transition-colors
+           duration-200 ease-smooth focus:border-sky-deep focus:outline-none
+           focus:ring-2 focus:ring-sky-accent/60;
+  }
+
+  .input-field[aria-invalid="true"] {
+    @apply border-rose-400 focus:border-rose-500 focus:ring-rose-200;
+  }
+
+  /* Rich-text editor content (TipTap / ProseMirror). */
+  .editor-content {
+    @apply min-h-[44vh] outline-none leading-relaxed;
+  }
+  .editor-content > * + * {
+    @apply mt-3;
+  }
+  .editor-content h1 {
+    @apply text-3xl font-bold;
+  }
+  .editor-content h2 {
+    @apply text-2xl font-bold;
+  }
+  .editor-content h3 {
+    @apply text-xl font-semibold;
+  }
+  .editor-content ul:not([data-type="taskList"]) {
+    @apply list-disc pl-6;
+  }
+  .editor-content ol {
+    @apply list-decimal pl-6;
+  }
+  .editor-content li > p {
+    @apply my-0;
+  }
+  .editor-content li > * + * {
+    @apply mt-1;
+  }
+  .editor-content ul[data-type="taskList"] {
+    @apply list-none pl-0;
+  }
+  .editor-content ul[data-type="taskList"] li {
+    @apply flex items-start gap-2;
+  }
+  .editor-content ul[data-type="taskList"] li > label {
+    @apply mt-1 select-none;
+  }
+  .editor-content ul[data-type="taskList"] li > div {
+    @apply flex-1;
+  }
+  .editor-content ul[data-type="taskList"] li[data-checked="true"] > div {
+    @apply text-ink-muted line-through;
+  }
+  .editor-content mark {
+    @apply rounded bg-yellow-200 px-0.5;
+  }
+  .editor-content a {
+    @apply text-sky-deep underline;
+  }
+
+  .btn-ghost {
+    @apply rounded-pill px-4 py-2 font-medium text-ink-muted
+           transition-colors duration-200 ease-smooth hover:bg-sky-softer;
+  }
+}
